@@ -29,7 +29,6 @@ public class SecurityConfigurations {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/register").permitAll()
-                        // BLOQUEIA TUDO QUE É DO PIX
                         .requestMatchers(HttpMethod.POST, "/pix/analisar").hasRole("USER") 
                         .requestMatchers(HttpMethod.GET, "/pix/history").hasRole("ADMIN")
                         .anyRequest().authenticated()

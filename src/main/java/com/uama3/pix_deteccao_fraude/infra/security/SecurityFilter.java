@@ -28,17 +28,17 @@ public class SecurityFilter extends OncePerRequestFilter {
         
         if(token != null){
             var login = tokenService.validateToken(token);
-            System.out.println("DEBUG - Token recebido. Login extraído: " + login); // LOG 1
+            System.out.println("DEBUG - Token recebido. Login extraído: " + login);
 
             if(!login.isEmpty()) {
                 UserDetails user = userRepository.findByLogin(login);
 
                 if(user != null){
-                    System.out.println("DEBUG - Usuário encontrado no Banco: " + user.getUsername() + " com permissões: " + user.getAuthorities()); // LOG 2
+                    System.out.println("DEBUG - Usuário encontrado no Banco: " + user.getUsername() + " com permissões: " + user.getAuthorities());
                     var authentication = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
                     SecurityContextHolder.getContext().setAuthentication(authentication);
                 } else {
-                    System.out.println("DEBUG - ERRO: Token válido, mas usuário não encontrado no banco (DB limpou?)"); // LOG ERRO
+                    System.out.println("DEBUG - ERRO: Token válido, mas usuário não encontrado no banco (DB limpou?)");
                 }
             }
         } else {

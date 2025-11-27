@@ -20,7 +20,7 @@ public class Transferencia {
     private String idDestinatario;
     private BigDecimal valor;
     private String tipo;
-    private LocalDateTime dataHora = LocalDateTime.now(); // dataHora é o nome da propriedade para o JPA
+    private LocalDateTime dataHora = LocalDateTime.now();
     private int pontuacao;
     private String status;
     private String motivo;

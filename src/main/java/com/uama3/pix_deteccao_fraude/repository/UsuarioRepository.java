@@ -6,7 +6,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, String> {
     
-    // Método utilizado pelo SecurityFilter e pelo Service de Autenticação
-    // para encontrar o usuário pelo login (email ou username).
+    // Método utilizado pelo SecurityFilter e pelo Service de Autenticação para encontrar o usuário pelo login (email ou username).
     UserDetails findByLogin(String login);
 }

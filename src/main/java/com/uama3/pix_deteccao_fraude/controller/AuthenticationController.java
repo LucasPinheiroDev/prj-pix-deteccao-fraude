@@ -32,7 +32,7 @@ public class AuthenticationController {
 
     @PostMapping("/login")
     public ResponseEntity login(@RequestBody @Valid AuthenticationDTO data){
-        // Encapsula usuario e senha para o Spring Security validar
+        
         var usernamePassword = new UsernamePasswordAuthenticationToken(data.login(), data.password());
         
         // Autentica (se a senha estiver errada, lança exceção automaticamente)
